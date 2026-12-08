@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reading Room | College Book Swap</title>
+
+<style>
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #FAF7F0;
+    color: #40382F;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+header {
+    background: #FFFFFF;
+    padding: 22px 8%;
+    border-bottom: 1px solid #E8DFD1;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #65594B;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: #F5EEDC;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #776B5E;
+}
+
+.button {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #40382F;
+    border: 1px solid #CFC2AF;
+    padding: 11px 25px;
+    margin-top: 22px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.button:hover {
+    background: #EDE3D1;
+}
+
+/* SECTIONS */
+section {
+    padding: 55px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+}
+
+.section-heading p {
+    color: #817568;
+}
+
+/* BOOK GALLERY */
+.books {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+figure {
+    background: white;
+    border: 1px solid #E8DFD1;
+    padding: 18px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+figure img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+figcaption {
+    margin-top: 12px;
+}
+
+figcaption p {
+    color: #817568;
+    font-size: 14px;
+}
+
+.status {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* BOOK READING AREA */
+.reading-area {
+    background: #F5EEDC;
+    padding: 55px 15px;
+    text-align: center;
+}
+
+.reading-area h2 {
+    margin-bottom: 12px;
+}
+
+.reading-area > p {
+    color: #817568;
+    margin-bottom: 25px;
+}
+
+/* HIDE RADIO BUTTONS */
+.page-control {
+    position: absolute;
+    left: -9999px;
+}
+
+/* BOOK COVER */
+.book-cover {
+    width: 290px;
+    min-height: 370px;
+    margin: auto;
+    padding: 35px 20px;
+    background: #EDE3D1;
+    border: 1px solid #C8B9A4;
+    box-shadow: 8px 8px 18px #BEB19F;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-cover h3 {
+    font-size: 27px;
+    margin: 25px 0;
+}
+
+.book-cover p {
+    color: #75695C;
+}
+
+/* OPEN BOOK */
+.open-book {
+    max-width: 850px;
+    margin: auto;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    background: #E4D8C5;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 12px 30px rgba(60, 45, 30, 0.18);
+    perspective: 1200px;
+}
+
+/* INDIVIDUAL PAGES */
+.page {
+    min-height: 390px;
+    padding: 35px 28px;
+    background-color: #FFFDF6;
+    color: #514638;
+    text-align: left;
+    box-shadow: inset 0 0 18px rgba(100, 80, 50, 0.06);
+}
+
+.left-page {
+    border-right: 1px solid #DED4C5;
+    border-radius: 5px 0 0 5px;
+}
+
+.right-page {
+    border-radius: 0 5px 5px 0;
+}
+
+.page h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.page p {
+    font-size: 15px;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.page-number {
+    text-align: center;
+    margin-top: 30px;
+    color: #9B8C78;
+    font-size: 13px;
+}
+
+/* PAGE TURN EFFECT */
+#page1:checked ~ .reader .spread1,
+#page2:checked ~ .reader .spread2,
+#page3:checked ~ .reader .spread3 {
+    display: grid;
+    animation: turnPage 0.65s ease;
+}
+
+#page1:checked ~ .reader .book-cover,
+#page2:checked ~ .reader .book-cover,
+#page3:checked ~ .reader .book-cover {
+    display: none;
+}
+
+@keyframes turnPage {
+    from {
+        opacity: 0.3;
+        transform: rotateY(-12deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+/* PAGE CONTROLS */
+.page-buttons {
+    margin-top: 25px;
+}
+
+.page-buttons label {
+    display: inline-block;
+    padding: 9px 22px;
+    background: #FFFFFF;
+    border: 1px solid #CFC2AF;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.page-buttons label:hover {
+    background: #EDE3D1;
+}
+
+.reader {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* EVENT DETAILS */
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info {
+    background: white;
+    border: 1px solid #E8DFD1;
+    padding: 25px;
+    text-align: center;
+}
+
+/* FORM */
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 18px;
+    background: white;
+    border: 1px solid #D8CBB8;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+}
+
+input[type="submit"] {
+    cursor: pointer;
+    background: #EDE3D1;
+    color: #40382F;
+}
+
+/* FAQ */
+details {
+    padding: 17px;
+    border-bottom: 1px solid #E2D8C9;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-top: 1px solid #E8DFD1;
+    color: #817568;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    .books {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .page {
+        min-height: 340px;
+        padding: 18px 12px;
+    }
+
+    .page p {
+        font-size: 13px;
+    }
+
+    .open-book {
+        padding: 7px;
+    }
+}
+
+@media(max-width: 400px) {
+    .books {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<nav>
+    <h2 class="logo">THE READING ROOM</h2>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#books">Library</a>
+        <a href="#reading">Read</a>
+        <a href="#register">Join Us</a>
+    </div>
+</nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+
+    <p>WELCOME TO YOUR LITTLE LIBRARY</p>
+
+    <h1>Every Book Has a Story</h1>
+
+    <p>
+        Exchange a book, discover a story,
+        and let your imagination wander.
+    </p>
+
+    <a href="#books" class="button">Explore Library</a>
+
+</div>
+
+<!-- BOOK COLLECTION -->
+<section id="books">
+
+    <div class="section-heading">
+        <h2>Our Little Library</h2>
+        <p>Find a story that speaks to you.</p>
+    </div>
+
+    <div class="books">
+
+        <figure>
+            <img
+            src="https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg"
+            alt="Alice in Wonderland book cover">
+
+            <figcaption>
+                <h3>Alice in Wonderland</h3>
+                <p>Lewis Carroll</p>
+                <p class="status">Available</p>
+                <a href="#reading">Read Sample</a>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img
+            src="https://covers.openlibrary.org/b/id/8231856-M.jpg"
+            alt="Pride and Prejudice book cover">
+
+            <figcaption>
+                <h3>Pride and Prejudice</h3>
+                <p>Jane Austen</p>
+                <p class="status">Available</p>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <img
+            src="https://covers.openlibrary.org/b/id/10521270-M.jpg"
+            alt="A Brief History of Time">
+
+            <figcaption>
+                <h3>A Brief History of Time</h3>
+                <p>Stephen Hawking</p>
+                <p class="status">Exchanged</p>
+            </figcaption>
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- BOOK READER -->
+<section class="reading-area" id="reading">
+
+    <h2>Your Reading Corner</h2>
+
+    <p>Take a moment, open a book and enjoy the story.</p>
+
+    <!-- PAGE SELECTION -->
+    <input type="radio" name="pages" id="page1" class="page-control">
+    <input type="radio" name="pages" id="page2" class="page-control">
+    <input type="radio" name="pages" id="page3" class="page-control">
+
+    <div class="reader">
+
+        <!-- CLOSED BOOK -->
+        <div class="book-cover">
+
+            <p>A CLASSIC STORY</p>
+
+            <h3>Alice's Adventures in Wonderland</h3>
+
+            <p>By Lewis Carroll</p>
+
+            <div class="page-buttons">
+                <label for="page1">Open Book →</label>
+            </div>
+
+        </div>
+
+        <!-- FIRST SPREAD -->
+        <div class="open-book spread1">
+
+            <div class="page left-page">
+
+                <h3>Chapter One</h3>
+
+                <p>
+                    Down the Rabbit-Hole
+                </p>
+
+                <p>
+                    Alice was beginning to get very tired
+                    of sitting by her sister on the bank,
+                    and of having nothing to do.
+                </p>
+
+                <p>
+                    She wondered what might happen
+                    if she followed a curious little
+                    adventure.
+                </p>
+
+                <div class="page-number">1</div>
+
+            </div>
+
+            <div class="page right-page">
+
+                <h3>A Curious Beginning</h3>
+
+                <p>
+                    The afternoon seemed quiet and still.
+                    Everything around her felt ordinary,
+                    until something unusual caught
+                    her attention.
+                </p>
+
+                <p>
+                    And so began a journey into a
+                    wonderfully strange world.
+                </p>
+
+                <div class="page-number">2</div>
+
+            </div>
+
+        </div>
+
+        <!-- SECOND SPREAD -->
+        <div class="open-book spread2">
+
+            <div class="page left-page">
+
+                <h3>Chapter Two</h3>
+
+                <p>
+                    A Strange Discovery
+                </p>
+
+                <p>
+                    Alice looked around with curiosity.
+                    The world seemed full of surprises,
+                    and every new discovery made her
+                    more eager to explore.
+                </p>
+
+                <p>
+                    She decided to continue her journey.
+                </p>
+
+                <div class="page-number">3</div>
+
+            </div>
+
+            <div class="page right-page">
+
+                <h3>Wonderland</h3>
+
+                <p>
+                    Nothing seemed quite as it should be.
+                    Yet Alice found herself fascinated
+                    by the unusual things she encountered.
+                </p>
+
+                <p>
+                    Her adventure was only beginning.
+                </p>
+
+                <div class="page-number">4</div>
+
+            </div>
+
+        </div>
+
+        <!-- THIRD SPREAD -->
+        <div class="open-book spread3">
+
+            <div class="page left-page">
+
+                <h3>Chapter Three</h3>
+
+                <p>
+                    A New Adventure
+                </p>
+
+                <p>
+                    Every path seemed to lead somewhere
+                    unexpected. Alice continued forward,
+                    ready to discover what lay ahead.
+                </p>
+
+                <div class="page-number">5</div>
+
+            </div>
+
+            <div class="page right-page">
+
+                <h3>End of Sample</h3>
+
+                <p>
+                    Every great story invites us
+                    to imagine a little more.
+                </p>
+
+                <p>
+                    Continue exploring our library
+                    to discover your next favourite book.
+                </p>
+
+                <div class="page-number">6</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="page-buttons">
+
+        <label for="page1">Start Reading</label>
+
+        <label for="page2">Next Page →</label>
+
+        <label for="page3">Next Spread →</label>
+
+    </div>
+
+    <p>
+        <a href="#books">← Back to Library</a>
+    </p>
+
+</section>
+
+<!-- EVENT DETAILS -->
+<section>
+
+    <div class="section-heading">
+        <h2>Book Swap Event</h2>
+        <p>Let's exchange stories together.</p>
+    </div>
+
+    <div class="details">
+
+        <div class="info">
+            <h3>Event Time</h3>
+            <p>11:00 AM</p>
+        </div>
+
+        <div class="info">
+            <h3>Location</h3>
+            <p>Room 7</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REGISTRATION -->
+<section id="register">
+
+    <div class="section-heading">
+        <h2>Share Your Book</h2>
+        <p>Give your favourite book a new home.</p>
+    </div>
+
+    <form>
+
+        <label for="student">Your Name</label>
+        <input type="text" id="student"
+        placeholder="Enter your name" required>
+
+        <label for="book">Book Name</label>
+        <input type="text" id="book"
+        placeholder="Enter book name" required>
+
+        <label for="author">Author</label>
+        <input type="text" id="author"
+        placeholder="Enter author name">
+
+        <label for="category">Book Category</label>
+
+        <select id="category">
+            <option>Fiction</option>
+            <option>Science</option>
+            <option>Engineering</option>
+            <option>Novel</option>
+            <option>Biography</option>
+        </select>
+
+        <input type="submit" value="Register Book">
+
+    </form>
+
+</section>
+
+<!-- FAQ -->
+<section>
+
+    <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <details>
+        <summary>What is a Book Swap?</summary>
+        <p>Students exchange their books with other students.</p>
+    </details>
+
+    <details>
+        <summary>Is participation free?</summary>
+        <p>Yes, participation is free.</p>
+    </details>
+
+    <details>
+        <summary>Can I read books online?</summary>
+        <p>You can read the sample provided in our reading room.</p>
+    </details>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>THE READING ROOM</h3>
+
+    <p>Read. Discover. Exchange.</p>
+
+    <p>Made for people who love stories.</p>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+</body>
+</html>
